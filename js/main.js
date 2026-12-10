@@ -223,26 +223,104 @@ function runCounters() {
   requestAnimationFrame(draw);
 })();
 
-/* ---------------- MANIFESTO ---------------- */
-(function manifesto() {
-  const el = $('#manifestoText'); if (!el) return;
-  const rose = ['Rita', 'de', 'Cássia', 'e', 'Adalto,', 'verdadeiramente', 'humanizado.'];
-  const words = el.textContent.trim().split(/\s+/);
-  let roseOn = false;
-  el.innerHTML = words.map(w => {
-    if (w === 'Rita' ) roseOn = true;
-    const cls = (roseOn && rose.includes(w)) || w.startsWith('verdadeiramente') || w.startsWith('humanizado') ? 'w is-rose' : 'w';
-    if (w === 'Adalto,') roseOn = false;
-    return `<span class="${cls}">${w}</span>`;
-  }).join(' ');
-  const spans = $$('.w', el);
-  const update = () => {
-    const r = el.getBoundingClientRect(), vh = window.innerHeight;
-    const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
-    const n = Math.round(p * spans.length);
-    spans.forEach((s, i) => s.classList.toggle('is-lit', i < n));
+/* ---------------- MANIFESTO: ROSA QUE DESABROCHA ---------------- */
+(function rose() {
+  const sec = $('#manifesto'), g = $('#rosePetals'); if (!g) return;
+  const ns = 'http://www.w3.org/2000/svg', N = 34, petals = [];
+  for (let k = 0; k < N; k++) {
+    const t = k / (N - 1), L = 30 + t * 150, w = L * .6;
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', `M0 0 C ${w} ${-L * .22}, ${w * .8} ${-L * .95}, 0 ${-L} C ${-w * .8} ${-L * .95}, ${-w} ${-L * .22}, 0 0Z`);
+    p.setAttribute('class', 'rose__petal');
+    p.style.setProperty('--o', (0.03 + 0.1 * (1 - t)).toFixed(3));
+    g.appendChild(p); petals.push({ el: p, a: k * 137.508, t });
+  }
+  const notes = $$('.petal-note', sec);
+  const stage = $('.rose-stage', sec);
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const ease = v => 1 - Math.pow(1 - v, 3);
+  let target = 0, cur = 0, spin = 0, visible = false;
+  const read = () => {
+    const vh = window.innerHeight;
+    if (isMobile()) { const r = stage.getBoundingClientRect(); return clamp((vh * .95 - r.top) / (r.height + vh * .35)); }
+    const r = sec.getBoundingClientRect();
+    return clamp((vh * .55 - r.top) / (r.height - vh * .45) * 1.15);
   };
-  window.addEventListener('scroll', update, { passive: true }); update();
+  const onScroll = () => {
+    target = read();
+    if (!isMobile()) notes.forEach(n => n.classList.toggle('is-on', target >= +n.dataset.at));
+  };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // no celular as notas aparecem ao entrar na tela
+  const nio = new IntersectionObserver(es => es.forEach(e => { if (isMobile() && e.isIntersecting) e.target.classList.add('is-on'); }), { threshold: .4 });
+  notes.forEach(n => nio.observe(n));
+  const draw = () => {
+    if (!visible) return;
+    cur += (target - cur) * .07;
+    spin += reduce ? 0 : .04;
+    petals.forEach(({ el, a, t }) => {
+      const local = ease(clamp((cur - (1 - t) * .45) / .55));
+      const s = .1 + .9 * local;
+      const rot = a + (1 - local) * 140 + spin * (.15 + t * .35);
+      el.setAttribute('transform', `rotate(${rot.toFixed(2)}) scale(${s.toFixed(3)})`);
+    });
+    requestAnimationFrame(draw);
+  };
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) requestAnimationFrame(draw); }).observe(stage);
+})();
+
+/* ---------------- LINHA DO TEMPO: ODÔMETRO ---------------- */
+(function odometer() {
+  const sec = $('#historia'); if (!sec) return;
+  const TL = [
+    { y: 1996, t: 'A devoção que virou nome', d: 'O jovem casal Rita de Cássia e Adalto dá início ao projeto, inspirado em Santa Rita de Cássia.', img: 'maos', cap: 'O começo' },
+    { y: 1998, t: 'Dentro do hospital', d: 'Parceria com o Hospital Santa Marta: a partir de abril, começa o atendimento de fisioterapia hospitalar.', img: 'hospitalar', cap: 'Hospital Santa Marta' },
+    { y: 2000, t: 'O ambulatório se consolida', d: 'O atendimento ambulatorial ganha força e se torna referência para pacientes de todo o DF.', img: 'ambulatorial', cap: 'Ambulatório' },
+    { y: 2012, t: 'Centro Clínico', d: 'Inauguração do Centro Clínico do hospital: 5 boxes, ginásio e hidroterapia com turbilhão.', img: 'cardio', cap: 'Ginásio e turbilhão' },
+    { y: 2019, t: 'Rumo à excelência', d: 'Início do projeto de acreditação internacional Qmentum, com a Accreditation Canada.', img: 'rpg', cap: 'Qmentum' },
+    { y: 2022, t: 'Diamante, pela primeira vez', d: 'Primeira clínica de fisioterapia da América Latina a receber a Acreditação Qmentum Diamante.', img: 'bola', cap: '1ª da América Latina', gem: true },
+    { y: 2026, t: 'Três unidades, um só padrão', d: 'Asa Norte, Taguatinga Sul e Samambaia. E o melhor capítulo ainda está sendo escrito.', now: true, gem: true }
+  ];
+  const n = TL.length;
+  sec.style.setProperty('--n', n);
+  const yearEl = $('#odoYear'), media = $('#odoMedia'), rail = $('#odoRail'), text = $('#odoText');
+  yearEl.innerHTML = [0, 1, 2, 3].map(() => `<div class="odo__col"><div class="odo__strip">${[...Array(10)].map((_, d) => `<span>${d}</span>`).join('')}</div></div>`).join('');
+  const strips = $$('.odo__strip', yearEl);
+  media.innerHTML = TL.map((it, i) => it.now
+    ? `<figure class="odo__fig odo__fig--now" style="z-index:${i + 1}"><b>30</b><span>anos de cuidado</span></figure>`
+    : `<figure class="odo__fig" style="z-index:${i + 1}"><img src="assets/img/${it.img}.jpg" alt="${it.t}" loading="lazy"><figcaption>${it.cap}</figcaption></figure>`).join('');
+  const figs = $$('.odo__fig', media);
+  rail.innerHTML = TL.map((it, i) => `<li><button data-i="${i}" aria-label="Ir para ${it.y}"><i></i><span>${it.y}</span></button></li>`).join('');
+  const btns = $$('button', rail);
+  let idx = -1;
+  const set = i => {
+    if (i === idx) return;
+    const first = idx === -1; idx = i;
+    const it = TL[i];
+    String(it.y).split('').forEach((d, k) => {
+      strips[k].style.transitionDelay = (k * .07) + 's';
+      strips[k].style.transform = `translateY(${-d * 10}%)`;
+    });
+    yearEl.classList.toggle('is-gem', !!it.gem);
+    figs.forEach((f, k) => f.classList.toggle('is-on', k <= i));
+    btns.forEach((b, k) => { b.classList.toggle('is-on', k === i); b.classList.toggle('is-past', k < i); });
+    rail.style.setProperty('--p', (i / (n - 1) * 100) + '%');
+    $('#odoT').textContent = it.t; $('#odoD').textContent = it.d;
+    if (!first) { text.classList.remove('is-swap'); void text.offsetWidth; text.classList.add('is-swap'); }
+  };
+  const update = () => {
+    const r = sec.getBoundingClientRect(), span = r.height - window.innerHeight;
+    const p = Math.min(.9999, Math.max(0, -r.top / span));
+    set(Math.floor(p * n));
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  set(0); update();
+  btns.forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i, span = sec.offsetHeight - window.innerHeight;
+    const y = sec.getBoundingClientRect().top + window.scrollY + span * ((i + .5) / n);
+    if (lenis) lenis.scrollTo(y); else window.scrollTo({ top: y, behavior: 'smooth' });
+  }));
 })();
 
 /* ---------------- DIAL DE ESPECIALIDADES ---------------- */
@@ -484,26 +562,18 @@ let dialGo = () => {};
   set(0);
 })();
 
-/* ---------------- GSAP: timeline horizontal + stack ---------------- */
+/* ---------------- GSAP: stack + parallax ---------------- */
 if (hasGsap) {
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
   mm.add('(min-width: 769px)', () => {
-    const track = $('#tlTrack'), bar = $('#tlBar');
-    const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
-    const tw = gsap.to(track, {
-      x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: '.timeline', start: 'top top', end: () => '+=' + dist(), pin: '.timeline__pin', scrub: 1, invalidateOnRefresh: true,
-        onUpdate: s => { bar.style.width = (s.progress * 100) + '%'; } }
-    });
-    $$('.tl').forEach(el => gsap.from(el.querySelector('.tl__year'), { yPercent: 40, opacity: 0, scrollTrigger: { trigger: el, containerAnimation: tw, start: 'left 85%', end: 'left 55%', scrub: true } }));
-
     const cards = $$('.scard');
     cards.forEach((c, i) => {
       c.style.zIndex = i + 1;
       if (i === cards.length - 1) return;
-      gsap.to(c, { scale: .9 + i * .02, filter: 'brightness(.55)', ease: 'none',
-        scrollTrigger: { trigger: c, start: 'top 110px', end: () => '+=' + (c.offsetHeight + 40), scrub: true, invalidateOnRefresh: true } });
+      // ao ir para trás, o cartão só recua e desfoca levemente
+      gsap.fromTo(c, { scale: 1, filter: 'blur(0px)' }, { scale: .94, filter: 'blur(5px)', ease: 'none',
+        scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 130px', scrub: true, invalidateOnRefresh: true } });
     });
 
     gsap.to('.hero__photo img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });

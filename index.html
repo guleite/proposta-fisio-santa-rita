@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0B1F3F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 4h16l6 8-14 17L2 12z' fill='%23CC3366'/%3E%3Cpath d='M2 12h28M8 4l4 8 4 17 4-17 4-8' stroke='%23fff' stroke-width='1' fill='none' opacity='.6'/%3E%3C/svg%3E">
 </head>
@@ -94,10 +94,39 @@
 </section>
 
 <!-- MANIFESTO -->
-<section class="manifesto" id="manifesto">
-  <p class="eyebrow eyebrow--dark"><span class="eyebrow__gem"></span>Nosso manifesto</p>
-  <p class="manifesto__text" id="manifestoText">Tudo começou em 1996, com um jovem casal, Rita de Cássia e Adalto, e uma devoção que virou nome. Trinta anos depois, seguimos acreditando que o nosso maior diferencial está nas pessoas e em um cuidado verdadeiramente humanizado.</p>
-  <p class="manifesto__sign">— Fisioterapia Santa Rita</p>
+<section class="rose-sec" id="manifesto">
+  <div class="rose-sec__pin">
+    <div class="rose-sec__col rose-sec__col--l">
+      <p class="eyebrow eyebrow--dark"><span class="eyebrow__gem"></span>Nosso manifesto</p>
+      <h2 class="sec-title rose-sec__title">Uma devoção<br><em>que virou cuidado.</em></h2>
+      <article class="petal-note" data-at=".12">
+        <span class="petal-note__tag">1996</span>
+        <h3>Um nome com história</h3>
+        <p>Rita de Cássia e Adalto fundaram a clínica inspirados em Santa Rita de Cássia, conhecida como a santa das rosas.</p>
+      </article>
+    </div>
+    <div class="rose-stage">
+      <svg class="rose" id="rose" viewBox="-210 -210 420 420" aria-hidden="true">
+        <circle r="196" class="rose__orbit"/>
+        <circle r="150" class="rose__orbit rose__orbit--dash"/>
+        <g id="rosePetals"></g>
+        <circle r="7" class="rose__core"/>
+      </svg>
+      <p class="rose-stage__cap" aria-hidden="true">a rosa de Santa Rita</p>
+    </div>
+    <div class="rose-sec__col rose-sec__col--r">
+      <article class="petal-note" data-at=".4">
+        <span class="petal-note__tag">Pessoas</span>
+        <h3>Nosso maior diferencial</h3>
+        <p>Desde o início, entendemos que o diferencial está nas pessoas e no cuidado que oferecemos a cada paciente.</p>
+      </article>
+      <article class="petal-note" data-at=".68">
+        <span class="petal-note__tag">Hoje</span>
+        <h3>Cuidado verdadeiramente humanizado</h3>
+        <p>Trinta anos depois, seguimos tratando, prevenindo e promovendo o bem-estar do corpo com o mesmo propósito.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
 <!-- ESPECIALIDADES: DIAL -->
@@ -179,61 +208,20 @@
   </div>
 </section>
 
-<!-- TIMELINE -->
-<section class="timeline" id="historia">
-  <div class="timeline__pin">
-    <header class="timeline__head">
+<!-- TIMELINE: ODÔMETRO -->
+<section class="odo" id="historia">
+  <div class="odo__pin">
+    <div class="odo__copy">
       <p class="eyebrow eyebrow--dark"><span class="eyebrow__gem"></span>Nossa história</p>
-      <h2 class="sec-title">De um sonho a dois<br><em>a um diamante.</em></h2>
-    </header>
-    <div class="timeline__track" id="tlTrack">
-      <article class="tl">
-        <span class="tl__year">1996</span>
-        <figure class="gemframe tl__img"><img src="assets/img/maos.jpg" alt="Mãos de fisioterapeuta em atendimento" loading="lazy"></figure>
-        <h3>A devoção que virou nome</h3>
-        <p>O jovem casal Rita de Cássia e Adalto dá início ao projeto, inspirado em Santa Rita de Cássia.</p>
-      </article>
-      <article class="tl">
-        <span class="tl__year">1998</span>
-        <figure class="gemframe tl__img"><img src="assets/img/hospitalar.jpg" alt="Paciente caminhando com apoio em ambiente hospitalar" loading="lazy"></figure>
-        <h3>Dentro do hospital</h3>
-        <p>Parceria com o Hospital Santa Marta: a partir de abril, começa o atendimento de fisioterapia hospitalar.</p>
-      </article>
-      <article class="tl">
-        <span class="tl__year">2000</span>
-        <figure class="gemframe tl__img"><img src="assets/img/ambulatorial.jpg" alt="Exercício terapêutico com faixa elástica" loading="lazy"></figure>
-        <h3>O ambulatório se consolida</h3>
-        <p>O atendimento ambulatorial ganha força e se torna referência para pacientes de todo o DF.</p>
-      </article>
-      <article class="tl">
-        <span class="tl__year">2012</span>
-        <figure class="gemframe tl__img"><img src="assets/img/cardio.jpg" alt="Paciente em reabilitação no ginásio" loading="lazy"></figure>
-        <h3>Centro Clínico</h3>
-        <p>Inauguração do Centro Clínico do hospital: 5 boxes, ginásio e hidroterapia com turbilhão.</p>
-      </article>
-      <article class="tl">
-        <span class="tl__year">2019</span>
-        <figure class="gemframe tl__img"><img src="assets/img/rpg.jpg" alt="Fisioterapeuta avaliando o ombro de uma paciente" loading="lazy"></figure>
-        <h3>Rumo à excelência</h3>
-        <p>Início do projeto de acreditação internacional Qmentum, com a Accreditation Canada.</p>
-      </article>
-      <article class="tl tl--gem">
-        <span class="tl__year">2022</span>
-        <figure class="gemframe tl__img"><img src="assets/img/bola.jpg" alt="Exercício terapêutico com bola suíça" loading="lazy"></figure>
-        <h3>Diamante, pela primeira vez</h3>
-        <p>Primeira clínica de fisioterapia da América Latina a receber a Acreditação Qmentum Diamante.</p>
-      </article>
-      <article class="tl tl--now">
-        <span class="tl__year">2026</span>
-        <div class="tl__now">
-          <b>30</b>
-          <span>anos de cuidado</span>
-        </div>
-        <h3>Três unidades, um só padrão</h3>
-        <p>Asa Norte, Taguatinga Sul e Samambaia. E o melhor capítulo ainda está sendo escrito.</p>
-      </article>
+      <h2 class="odo__title">De um sonho a dois <em>a um diamante.</em></h2>
+      <div class="odo__year" id="odoYear" aria-hidden="true"></div>
+      <div class="odo__text" id="odoText" aria-live="polite">
+        <h3 id="odoT">A devoção que virou nome</h3>
+        <p id="odoD">O jovem casal Rita de Cássia e Adalto dá início ao projeto, inspirado em Santa Rita de Cássia.</p>
+      </div>
     </div>
-    <div class="timeline__bar"><span id="tlBar"></span></div>
+    <div class="odo__media" id="odoMedia"></div>
+    <ol class="odo__rail" id="odoRail"></ol>
   </div>
 </section>
 
